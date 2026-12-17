@@ -124,7 +124,7 @@ const migrations = [
     lama_kerja_perusahaan ENUM('1-2 tahun', '2-3 tahun', '3-5 tahun'),
     rencana_pulang ENUM('1-2 kali', '3-4 kali', 'Lainnya'),
     sumber_biaya ENUM('Dana Pribadi', 'Dana Talang LPK'),
-    biaya_disiapkan ENUM('10-20 Juta', '20-30 Juta', '40-50 Juta', 'Lainnya'),
+    biaya_disiapkan ENUM('5-10 Juta', '10-20 Juta', '20-30 Juta', '40-50 Juta', 'Lainnya'),
     status_formulir ENUM('draft', 'submitted', 'reviewed', 'approved', 'rejected') DEFAULT 'draft',
     status_progres ENUM('Job Matching', 'Pending', 'lamar ke perusahaan', 'Interview', 'Jadwalkan Interview Ulang', 'Lulus interview', 'Gagal Interview', 'Pemberkasan', 'Berangkat', 'Ditolak') DEFAULT 'Job Matching',
     catatan_admin TEXT,

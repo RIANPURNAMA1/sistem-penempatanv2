@@ -685,6 +685,16 @@ const migrations = [
     sql: `ALTER TABLE kandidat_profil MODIFY COLUMN rencana_pengiriman_uang BIGINT DEFAULT NULL`
   },
   {
+    // Formulir Data Diri di SIM menawarkan pilihan '5-10 Juta'; tanpa nilai ini
+    // penyimpanan dari SIM gagal (ENUM menolak nilai) -> 500 "Server error".
+    name: 'add_5_10_juta_to_biaya_disiapkan',
+    check: async (conn) => {
+      const [cols] = await conn.query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'kandidat_profil' AND COLUMN_NAME = 'biaya_disiapkan'");
+      return cols.length > 0 && String(cols[0].COLUMN_TYPE).includes("'5-10 Juta'");
+    },
+    sql: `ALTER TABLE kandidat_profil MODIFY COLUMN biaya_disiapkan ENUM('5-10 Juta', '10-20 Juta', '20-30 Juta', '40-50 Juta', 'Lainnya') NULL`
+  },
+  {
     name: 'add_keterangan_to_job_order',
     check: async (conn) => {
       const [cols] = await conn.query('SHOW COLUMNS FROM job_order LIKE "keterangan"');
